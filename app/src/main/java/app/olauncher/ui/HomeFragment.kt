@@ -49,6 +49,7 @@ import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.data.shortcutIdentity
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.dpToPx
@@ -111,6 +112,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             prefs.pendingFolderEdit = 0
             if (prefs.isFolder(pending)) showFolderDialog(pending)
         }
+        // v03 : une appli vient de demander « Ajouter a l'ecran d'accueil »
+        checkPendingPin()
         // Olauncher+ : relancer l'ecoute des notifications si Android l'a coupee
         if (dotsActive() && !NotificationDotService.connected) {
             try {
@@ -889,7 +892,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 view.setImageDrawable(
                     QuickIcons.iconFor(
                         requireContext(), packageName, prefs.getQuickAppLabel(slot), textColor,
-                        prefs.getQuickAppIcon(slot)
+                        prefs.getQuickAppIcon(slot), prefs.getQuickAppShortcut(slot).isNotEmpty()
                     )
                 )
                 view.alpha = 0.9f
@@ -950,12 +953,233 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             requireContext().showToast(getString(R.string.long_press_to_choose_quick_app))
             return
         }
-        launchApp(
-            appName = prefs.getQuickAppLabel(slot),
+        val shortcutId = prefs.getQuickAppShortcut(slot)
+        launchAppOrShortcut(
+            appName = prefs.getQuickAppLabel(slot).ifEmpty { packageName },
             packageName = packageName,
             activityClassName = prefs.getQuickAppClassName(slot),
+            shortcutId = shortcutId,
+            isShortcut = shortcutId.isNotEmpty(),
             userString = prefs.getQuickAppUser(slot)
         )
+    }
+
+    // =====================================================================
+    // Olauncher+ v03 : une appli demande « Ajouter a l'ecran d'accueil »
+    // Le raccourci est deja range dans la liste des applis ; une petite fenetre propose
+    // en plus de le placer en favori ou en icone rapide, sans jamais changer un nombre
+    // d'emplacements sans le dire.
+    // =====================================================================
+
+    private var pinDialog: OlDialog? = null
+
+    private fun checkPendingPin() {
+        val pending = prefs.pendingPin
+        if (pending.isEmpty()) return
+        prefs.pendingPin = ""
+        val parts = pending.split("\n", limit = 4)
+        if (parts.size < 4) return
+        showPinDialog(packageName = parts[0], shortcutId = parts[1], userString = parts[2], label = parts[3])
+    }
+
+    private fun showPinDialog(packageName: String, shortcutId: String, userString: String, label: String) {
+        pinDialog?.dismiss()
+        lateinit var nameEdit: EditText
+        lateinit var dialog: OlDialog
+
+        fun currentLabel(): String = nameEdit.text.toString().trim().ifEmpty { label }
+
+        fun model() = AppModel.PinnedShortcut(
+            appLabel = currentLabel(),
+            key = null,
+            appPackage = packageName,
+            shortcutId = shortcutId,
+            isNew = false,
+            user = getUserHandleFromString(requireContext(), userString),
+        )
+
+        /** Un nom modifie vaut aussi dans la liste des applis. */
+        fun saveRename() {
+            val name = currentLabel()
+            if (name != label) prefs.setAppRenameLabel(shortcutIdentity(packageName, shortcutId, userString), name)
+        }
+
+        fun close() {
+            saveRename()
+            dialog.setOnDismissListener(null)
+            dialog.dismiss()
+            pinDialog = null
+        }
+
+        dialog = requireContext().createDialog(R.string.pin_title, R.string.pin_list_only, onAction = {
+            saveRename()
+            viewModel.getAppList()
+            requireContext().showToast(getString(R.string.pin_done_list), Toast.LENGTH_LONG)
+        }) { container ->
+            val context = container.context
+            val density = resources.displayMetrics.density
+            val color = context.getColorFromAttr(R.attr.primaryColor)
+            fun dp(v: Int) = (v * density).toInt()
+            LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(8) }
+                isFocusableInTouchMode = true
+                addView(TextView(context, null, 0, R.style.TextSmall).apply {
+                    text = getString(R.string.pin_name_caption)
+                    setTextColor(color)
+                    alpha = 0.5f
+                    textSize = 12f
+                })
+                nameEdit = EditText(context, null, 0, R.style.TextSmallBold).apply {
+                    setText(label)
+                    setTextColor(color)
+                    setSingleLine(true)
+                    imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                    inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                        android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                    background = null
+                    setPadding(0, dp(8), 0, dp(8))
+                    isFocusable = true
+                    isFocusableInTouchMode = true
+                    isClickable = true
+                    isLongClickable = true
+                    isCursorVisible = true
+                    setOnFocusChangeListener { v, hasFocus -> if (hasFocus) openKeyboard(dialog, v) }
+                    setOnClickListener { v -> openKeyboard(dialog, v) }
+                }
+                addView(nameEdit)
+                addView(View(context).apply {
+                    setBackgroundColor(color)
+                    alpha = 0.3f
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)).apply {
+                    bottomMargin = dp(8)
+                })
+                fun choice(textRes: Int, asFavorite: Boolean) = TextView(context, null, 0, R.style.TextSmall).apply {
+                    text = getString(textRes) + "  ›"
+                    setTextColor(color)
+                    setPadding(0, dp(12), 0, dp(12))
+                    setOnClickListener {
+                        val m = model() // lu avant la fermeture : il porte le nom saisi
+                        close()
+                        placePin(m, asFavorite)
+                    }
+                }
+                addView(choice(R.string.pin_as_favorite, asFavorite = true))
+                addView(choice(R.string.pin_as_quick_icon, asFavorite = false))
+            }
+        }
+        dialog.setOnDismissListener {
+            // Fermeture par la croix : le raccourci reste dans la liste des applis
+            saveRename()
+            pinDialog = null
+        }
+        pinDialog = dialog
+        dialog.showRespectingStatusBar()
+    }
+
+    private fun ordinal(n: Int): String =
+        if (n == 1) getString(R.string.pin_ordinal_first) else getString(R.string.pin_ordinal, n)
+
+    /**
+     * Place libre visible : on s'y met. Tout est pris mais sous le maximum : « Ajouter en
+     * Ne position » (le nombre affiche augmente, et c'est dit) ou « Remplacer… ».
+     * Maximum atteint : « Remplacer lequel ? ».
+     */
+    private fun placePin(model: AppModel.PinnedShortcut, asFavorite: Boolean) {
+        if (_binding == null) return
+        val max = if (asFavorite) 8 else 5
+        val count = if (asFavorite) prefs.homeAppsNum else prefs.quickAppsNum.coerceIn(0, 5)
+        val free = (1..count).firstOrNull { slot ->
+            if (asFavorite) prefs.getAppName(slot).isEmpty() && !prefs.isFolder(slot)
+            else prefs.getQuickAppPackage(slot).isEmpty()
+        }
+        when {
+            free != null -> putPin(model, asFavorite, free)
+            count < max -> {
+                val options = mutableListOf(getString(
+                    if (asFavorite) R.string.pin_add_position_favorite else R.string.pin_add_position_icon,
+                    ordinal(count + 1)
+                ) to true)
+                if (count > 0) options += getString(R.string.pin_replace) to true
+                showChoiceDialog(if (asFavorite) R.string.pin_favorites_full else R.string.pin_icons_full, options) { index ->
+                    if (index == 0) {
+                        if (asFavorite) {
+                            prefs.homeAppsNum = count + 1
+                        } else {
+                            prefs.quickAppsNum = count + 1
+                        }
+                        putPin(model, asFavorite, count + 1)
+                    } else {
+                        showReplaceDialog(model, asFavorite, count)
+                    }
+                }
+            }
+            else -> showReplaceDialog(model, asFavorite, count)
+        }
+    }
+
+    private fun showReplaceDialog(model: AppModel.PinnedShortcut, asFavorite: Boolean, count: Int) {
+        val items = (1..count).map { slot ->
+            if (asFavorite) {
+                // Un dossier n'est pas remplacable ici : son contenu serait perdu
+                if (prefs.isFolder(slot)) getString(R.string.pin_folder_locked, prefs.getAppName(slot)) to false
+                else prefs.getAppName(slot).ifEmpty { "—" } to true
+            } else prefs.getQuickAppLabel(slot).ifEmpty { "—" } to true
+        }
+        showChoiceDialog(R.string.pin_replace_which, items) { index -> putPin(model, asFavorite, index + 1) }
+    }
+
+    private fun putPin(model: AppModel.PinnedShortcut, asFavorite: Boolean, slot: Int) {
+        if (_binding == null) return
+        val flag = if (asFavorite) Constants.FLAG_SET_HOME_APP_1 + slot - 1 else Constants.FLAG_SET_QUICK_APP_1 + slot - 1
+        viewModel.selectedApp(model, flag)
+        viewModel.getAppList()
+        populateHomeScreen(true)
+        requireContext().showToast(
+            getString(if (asFavorite) R.string.pin_done_favorite else R.string.pin_done_quick_icon),
+            Toast.LENGTH_LONG
+        )
+    }
+
+    /** Petite fenetre de choix : une ligne par option (les options grisees ne se touchent pas). */
+    private fun showChoiceDialog(title: Int, items: List<Pair<String, Boolean>>, onPick: (Int) -> Unit) {
+        lateinit var dialog: OlDialog
+        dialog = requireContext().createDialog(title, R.string.pin_cancel) { container ->
+            val context = container.context
+            val density = resources.displayMetrics.density
+            val color = context.getColorFromAttr(R.attr.primaryColor)
+            LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = (8 * density).toInt() }
+                items.forEachIndexed { index, (text, enabled) ->
+                    addView(TextView(context, null, 0, R.style.TextSmall).apply {
+                        this.text = text
+                        setTextColor(color)
+                        alpha = if (enabled) 1f else 0.35f
+                        maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        val pad = (12 * density).toInt()
+                        setPadding(0, pad, 0, pad)
+                        if (enabled) setOnClickListener {
+                            dialog.setOnDismissListener(null)
+                            dialog.dismiss()
+                            pinDialog = null
+                            onPick(index)
+                        }
+                    })
+                }
+            }
+        }
+        dialog.setOnDismissListener {
+            // Annule : le raccourci reste simplement dans la liste des applis
+            pinDialog = null
+        }
+        pinDialog = dialog
+        dialog.showRespectingStatusBar()
     }
 
     // =====================================================================
@@ -1366,6 +1590,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     override fun onDestroyView() {
         folderDialog?.dismiss()
         folderDialog = null
+        pinDialog?.dismiss()
+        pinDialog = null
         openFolderSlot = 0
         folderViews.clear()
         super.onDestroyView()

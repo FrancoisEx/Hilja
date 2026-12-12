@@ -26,6 +26,9 @@ import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentAppDrawerBinding
 import app.olauncher.helper.deletePinnedShortcut
 import app.olauncher.helper.hideKeyboard
+import app.olauncher.helper.dpToPx
+import app.olauncher.helper.createQuickIconPicker
+import app.olauncher.helper.QuickIcons
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
 import app.olauncher.helper.isSystemApp
@@ -102,6 +105,10 @@ class AppDrawerFragment : BaseFragment() {
      */
     private fun initMoveButtons() {
         val isHomeSlot = flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_HOME_APP_8
+        if (flag in Constants.FLAG_SET_QUICK_APP_1..Constants.FLAG_SET_QUICK_APP_5) {
+            initQuickIconControls()
+            return
+        }
         if (isHomeSlot) initFolderButton()
         if (!isHomeSlot || !canRename) return
         val slot = flag
@@ -131,6 +138,49 @@ class AppDrawerFragment : BaseFragment() {
             val typed = binding.search.query.toString().trim()
             prefs.makeFolder(slot, typed.ifEmpty { getString(R.string.folder_default_name) })
             prefs.pendingFolderEdit = slot
+            viewModel.refreshHome(false)
+            closeDrawer()
+        }
+    }
+
+    /**
+     * Olauncher+ v03 : editeur unique d'une icone rapide. La liste choisit l'appli (ou un
+     * raccourci) ; en haut, PICTOGRAMME ouvre la grille, ▲ ▼ deplacent l'icone.
+     * Meme ecran depuis l'accueil (appui long) et depuis les Reglages (toucher le nom).
+     */
+    private fun initQuickIconControls() {
+        val slot = flag - Constants.FLAG_SET_QUICK_APP_1 + 1
+        val count = prefs.quickAppsNum.coerceIn(0, 5)
+        val pkg = prefs.getQuickAppPackage(slot)
+        if (pkg.isNotEmpty()) {
+            val button = binding.quickIcon
+            val size = 18.dpToPx()
+            val icon = QuickIcons.iconFor(
+                requireContext(), pkg, prefs.getQuickAppLabel(slot), button.currentTextColor,
+                prefs.getQuickAppIcon(slot), prefs.getQuickAppShortcut(slot).isNotEmpty()
+            )
+            icon.setBounds(0, 0, size, size)
+            button.setCompoundDrawablesRelative(icon, null, null, null)
+            button.visibility = View.VISIBLE
+            button.setOnClickListener {
+                binding.search.hideKeyboard()
+                requireContext().createQuickIconPicker(prefs, slot) { chosen ->
+                    if (chosen) {
+                        viewModel.refreshHome(false)
+                        if (_binding != null) closeDrawer()
+                    }
+                }.showRespectingStatusBar()
+            }
+        }
+        binding.moveUp.visibility = if (slot in 2..count) View.VISIBLE else View.GONE
+        binding.moveDown.visibility = if (slot < count) View.VISIBLE else View.GONE
+        binding.moveUp.setOnClickListener {
+            prefs.swapQuickApps(slot, slot - 1)
+            viewModel.refreshHome(false)
+            closeDrawer()
+        }
+        binding.moveDown.setOnClickListener {
+            prefs.swapQuickApps(slot, slot + 1)
             viewModel.refreshHome(false)
             closeDrawer()
         }

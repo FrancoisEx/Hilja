@@ -49,6 +49,22 @@
             android:textAllCaps="true"
             android:visibility="gone" />
 
+        <!-- Olauncher+ v03 : choisir le pictogramme de cette icone rapide -->
+        <TextView
+            android:id="@+id/quickIcon"
+            style="@style/TextSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="8dp"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="@dimen/app_padding_vertical"
+            android:text="@string/quick_icon_button"
+            android:textAllCaps="true"
+            android:visibility="gone" />
+
         <!-- Olauncher+ : transformer ce favori en dossier -->
         <TextView
             android:id="@+id/makeFolder"

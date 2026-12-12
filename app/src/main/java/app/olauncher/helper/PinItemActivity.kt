@@ -39,11 +39,27 @@ class PinItemActivity : AppCompatActivity() {
         val shortcutInfo = pinItemRequest.shortcutInfo
         if (shortcutInfo != null) {
             val success = runCatching { pinItemRequest.accept() }.getOrDefault(false)
-            val message = when (success) {
-                true -> R.string.shortcut_pinned
-                false -> R.string.shortcut_pin_failed
+            if (!success) {
+                showToast(R.string.shortcut_pin_failed)
+                return
             }
-            showToast(message)
+            // Olauncher+ v03 : au lieu d'un simple message, on revient a l'accueil, qui
+            // demande ou placer le raccourci (favori, icone rapide, ou liste des applis).
+            val label = shortcutInfo.shortLabel?.toString()
+                ?: shortcutInfo.longLabel?.toString()
+                ?: shortcutInfo.`package`
+            app.olauncher.data.Prefs(this).pendingPin = listOf(
+                shortcutInfo.`package`, shortcutInfo.id, shortcutInfo.userHandle.toString(), label
+            ).joinToString("\n")
+            try {
+                startActivity(
+                    android.content.Intent(this, app.olauncher.MainActivity::class.java)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+                showToast(R.string.shortcut_pinned)
+            }
         } else {
             showToast(R.string.invalid_shortcut)
         }

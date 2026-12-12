@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import app.olauncher.helper.QuickIcons
+import app.olauncher.helper.createQuickIconPicker
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatDelegate
@@ -84,7 +85,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.homeAppsNum.text = prefs.homeAppsNum.toString()
         binding.quickAppsNum.text = prefs.quickAppsNum.toString()
         populateNotificationDots()
-        binding.aboutOlauncher.text = "Olauncher+ " + BuildConfig.VERSION_NAME
+        binding.aboutOlauncher.text = getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME
         populateTitle()
         populateProMessage()
         populateKeyboardText()
@@ -350,68 +351,43 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             icon = { slot, color ->
                 val pkg = prefs.getQuickAppPackage(slot)
                 if (pkg.isEmpty()) null
-                else QuickIcons.iconFor(requireContext(), pkg, prefs.getQuickAppLabel(slot), color, prefs.getQuickAppIcon(slot))
+                else QuickIcons.iconFor(
+                    requireContext(), pkg, prefs.getQuickAppLabel(slot), color,
+                    prefs.getQuickAppIcon(slot), prefs.getQuickAppShortcut(slot).isNotEmpty()
+                )
             },
-            onIconClick = { slot -> showQuickIconPicker(slot) }
+            onIconClick = { slot ->
+                if (prefs.getQuickAppPackage(slot).isEmpty()) openQuickAppEditor(slot) else showQuickIconPicker(slot)
+            },
+            onNameClick = { slot -> openQuickAppEditor(slot) },
+            footer = R.string.quick_icons_tip
         )
     }
 
-    /** Grille du pack : « Auto » en premier, puis les pictogrammes. */
+    /** Grille du pack (partagee avec l'editeur de l'accueil). */
     private fun showQuickIconPicker(slot: Int) {
-        val current = prefs.getQuickAppIcon(slot)
-        val density = resources.displayMetrics.density
-        lateinit var picker: OlDialog
-        picker = requireContext().createDialog(R.string.choose_icon, R.string.okay) { container ->
-            val context = container.context
-            val color = context.getColorFromAttr(R.attr.primaryColor)
-            val perRow = 6
-            val cell = (44 * density).toInt()
-            val grid = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = ViewGroup.MarginLayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = (12 * density).toInt() }
-            }
-            fun choose(key: String) {
-                prefs.setQuickAppIcon(slot, key)
-                picker.setOnDismissListener(null)
-                picker.dismiss()
-                viewModel.refreshHome(false)
-                showReorderQuickAppsDialog()
-            }
-            val cells = mutableListOf<View>()
-            cells += TextView(context, null, 0, R.style.TextSmallBold).apply {
-                text = getString(R.string.icon_auto)
-                gravity = Gravity.CENTER
-                setTextColor(color)
-                alpha = if (current.isEmpty()) 1f else 0.45f
-                contentDescription = getString(R.string.icon_auto)
-                setOnClickListener { choose("") }
-            }
-            for ((key, _) in QuickIcons.pack) {
-                cells += ImageView(context).apply {
-                    setImageDrawable(QuickIcons.packIcon(context, key, color))
-                    val pad = (10 * density).toInt()
-                    setPadding(pad, pad, pad, pad)
-                    alpha = if (key == current) 1f else 0.45f
-                    background = if (key == current)
-                        android.graphics.drawable.GradientDrawable().apply {
-                            shape = android.graphics.drawable.GradientDrawable.OVAL
-                            setStroke((1.5f * density).toInt(), color)
-                        } else null
-                    contentDescription = key
-                    setOnClickListener { choose(key) }
-                }
-            }
-            cells.chunked(perRow).forEach { rowCells ->
-                val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-                rowCells.forEach { row.addView(it, LinearLayout.LayoutParams(cell, cell)) }
-                grid.addView(row)
-            }
-            grid
-        }
-        picker.setOnDismissListener { showReorderQuickAppsDialog() }
-        showDialog(picker)
+        showDialog(requireContext().createQuickIconPicker(prefs, slot) { chosen ->
+            if (chosen) viewModel.refreshHome(false)
+            if (isAdded) showReorderQuickAppsDialog()
+        })
+    }
+
+    /**
+     * v03 : toucher le nom d'une icone ouvre le meme editeur que l'appui long sur l'accueil
+     * (liste des applis et raccourcis, avec PICTOGRAMME et ▲ ▼ en haut). La fenetre des
+     * icones se rouvre au retour.
+     */
+    private var reopenQuickIcons = false
+
+    private fun openQuickAppEditor(slot: Int) {
+        dialog?.setOnDismissListener(null)
+        dialog?.dismiss()
+        reopenQuickIcons = true
+        viewModel.getAppList(true)
+        findNavController().navigate(
+            R.id.action_settingsFragment_to_appListFragment,
+            bundleOf(Constants.Key.FLAG to Constants.FLAG_SET_QUICK_APP_1 + slot - 1)
+        )
     }
 
     private fun showReorderList(
@@ -421,18 +397,29 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         swap: (Int, Int) -> Unit,
         icon: ((Int, Int) -> Drawable?)? = null,
         onIconClick: (Int) -> Unit = {},
+        onNameClick: ((Int) -> Unit)? = null,
+        footer: Int = 0,
     ) {
         lateinit var list: LinearLayout
         val dialog = requireContext().createDialog(title, R.string.okay) { container ->
+            val density = resources.displayMetrics.density
             LinearLayout(container.context).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = ViewGroup.MarginLayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = (12 * resources.displayMetrics.density).toInt() }
-                list = this
+                ).apply { topMargin = (12 * density).toInt() }
+                list = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+                addView(list)
+                if (footer != 0) addView(TextView(context, null, 0, R.style.TextSmall).apply {
+                    text = getString(footer)
+                    setTextColor(context.getColorFromAttr(R.attr.primaryColor))
+                    alpha = 0.5f
+                    textSize = 12f
+                    setPadding(0, (12 * density).toInt(), 0, 0)
+                })
             }
         }
-        fillReorderList(list, count, name, swap, icon, onIconClick)
+        fillReorderList(list, count, name, swap, icon, onIconClick, onNameClick)
         dialog.setOnDismissListener { viewModel.refreshHome(false) }
         showDialog(dialog)
     }
@@ -444,6 +431,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         swap: (Int, Int) -> Unit,
         icon: ((Int, Int) -> Drawable?)? = null,
         onIconClick: (Int) -> Unit = {},
+        onNameClick: ((Int) -> Unit)? = null,
     ) {
         list.removeAllViews()
         val context = list.context
@@ -465,8 +453,9 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 }, LinearLayout.LayoutParams(size + 2 * pad, size))
             }
             val label = TextView(context, null, 0, R.style.TextSmall).apply {
-                text = name(slot).ifEmpty { "\u2014" }
+                text = name(slot).ifEmpty { "\u2014" }.let { if (onNameClick != null) "$it  \u203A" else it }
                 setTextColor(textColor)
+                if (onNameClick != null) setOnClickListener { onNameClick.invoke(slot) }
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 setPadding(0, (8 * density).toInt(), 0, (8 * density).toInt())
@@ -483,7 +472,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                     setPadding(pad, (8 * density).toInt(), pad, (8 * density).toInt())
                     if (enabled) setOnClickListener {
                         onClick()
-                        fillReorderList(list, count, name, swap, icon, onIconClick)
+                        fillReorderList(list, count, name, swap, icon, onIconClick, onNameClick)
                     }
                 }
             row.addView(arrow("\u25B2", R.string.move_up, slot > 1) { swap(slot, slot - 1) })
@@ -547,6 +536,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     override fun onResume() {
         super.onResume()
+        if (reopenQuickIcons) {
+            reopenQuickIcons = false
+            showReorderQuickAppsDialog()
+        }
         populateNotificationDots()
     }
 

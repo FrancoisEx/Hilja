@@ -143,14 +143,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun saveQuickApp(appModel: AppModel, slot: Int) {
-        if (appModel !is AppModel.App) return
-        prefs.setQuickApp(
-            slot = slot,
-            label = appModel.appLabel,
-            packageName = appModel.appPackage,
-            className = appModel.activityClassName,
-            user = appModel.user.toString()
-        )
+        when (appModel) {
+            is AppModel.App -> prefs.setQuickApp(
+                slot = slot,
+                label = appModel.appLabel,
+                packageName = appModel.appPackage,
+                className = appModel.activityClassName,
+                user = appModel.user.toString()
+            )
+            // v03 : un raccourci (saisie Obsidian, site Firefox...) peut etre une icone rapide
+            is AppModel.PinnedShortcut -> prefs.setQuickApp(
+                slot = slot,
+                label = appModel.appLabel,
+                packageName = appModel.appPackage,
+                className = "",
+                user = appModel.user.toString(),
+                shortcutId = appModel.shortcutId
+            )
+            else -> return
+        }
         refreshHome(false)
     }
 

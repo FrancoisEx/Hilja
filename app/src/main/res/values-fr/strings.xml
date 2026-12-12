@@ -3,10 +3,10 @@
     <string name="app">App</string>
     <string name="set_as_default_launcher">Définir comme lanceur par défaut</string>
     <string name="set_as_default_launcher_u"><u>Définir comme lanceur par défaut</u></string>
-    <string name="set_as_default_launcher_first">Définissez d\'abord Olauncher par défaut</string>
+    <string name="set_as_default_launcher_first">Définissez d\'abord Yksi par défaut</string>
     <string name="app_text_color">Couleur du texte</string>
     <string name="double_tap_to_lock_screen">Double appui pour verrouiller</string>
-    <string name="admin_permission_message">Olauncher promet d\'utiliser l\'autorisation d\'accessibilité de manière responsable. Olauncher ne collecte ni ne partage aucune donnée.</string>
+    <string name="admin_permission_message">Yksi promet d\'utiliser l\'autorisation d\'accessibilité de manière responsable. Yksi ne collecte ni ne partage aucune donnée.</string>
     <string name="about">À propos</string>
     <string name="off">Désactivé</string>
     <string name="on">Activé</string>
@@ -58,7 +58,7 @@
         \n\nN\'oubliez pas, si vous avez des questions, notre page À propos a la réponse.</string>
     <string name="rate_us_message">Bonjour, vous ne verrez plus ce message.\n\nSi vous trouvez Olauncher utile, pourriez-vous laisser un avis 5 étoiles ? Cela compterait énormément pour nous. Merci !</string>
     <string name="share_message">Nous avons besoin de votre aide ! Nous pensons que tout le monde devrait connaître Olauncher et ses avantages, mais nous ne pouvons pas y arriver seuls.\n\nPourriez-vous partager Olauncher avec vos amis, votre famille et vos abonnés ? Merci pour votre soutien ! ❤</string>
-    <string name="keyboard_message">Bonjour, le clavier est le moyen le plus rapide de trouver et de lancer des applications dans Olauncher. Pouvons-nous vous demander de le laisser activé quelques jours de plus avant de décider ?\n\nLe choix vous appartient toujours.</string>
+    <string name="keyboard_message">Bonjour, le clavier est le moyen le plus rapide de trouver et de lancer des applications dans Yksi. Pouvons-nous vous demander de le laisser activé quelques jours de plus avant de décider ?\n\nLe choix vous appartient toujours.</string>
     <string name="digital_wellbeing_message">Si vous souhaitez définir des limites de temps pour certaines applications, la fonctionnalité Digital Wellbeing d\'Android peut vous aider à le faire.
         \n\nVeuillez rechercher Digital Wellbeing dans les paramètres de votre téléphone et l\'activer.</string>
     <string name="app_usage_message">Pour afficher/masquer le temps d\'écran sur l\'écran d\'accueil, autorisez ou refusez l\'autorisation d\'utilisation de l\'application.
@@ -66,7 +66,7 @@
     <string name="pro_message">Olauncher a également une version pro appelée Pro Launcher. Elle dispose de fonctionnalités supplémentaires telles que la météo, les widgets, les polices, les dossiers, les fonds d\'écran AMOLED, etc.
         \n\nC\'est aussi le meilleur moyen de soutenir les développeurs d\'Olauncher. Jetez-y un œil !</string>
     <string name="wallpaper_message">Olauncher propose chaque jour de superbes nouveaux fonds d\'écran. Donnez un nouveau look à votre écran d\'accueil chaque jour, gratuitement !\n\nVoulez-vous essayer ?</string>
-    <string name="accessibility_service_description">L\'autorisation d\'accessibilité est requise pour activer le geste Double appui pour verrouiller. Les données obtenues par Olauncher via ce service ne quitteront pas votre appareil.</string>
+    <string name="accessibility_service_description">L\'autorisation d\'accessibilité est requise pour activer le geste Double appui pour verrouiller. Les données obtenues par Yksi via ce service ne quitteront pas votre appareil.</string>
     <string name="support_olauncher_for_free">Soutenez Olauncher gratuitement en utilisant notre lien d\'affiliation Amazon.</string>
     <string name="support_olauncher_message">Chaque fois que vous achetez quelque chose en utilisant notre lien, nous recevons une petite commission. Enregistrez le lien et utilisez-le chaque fois que vous faites des achats en ligne.\nMerci !</string>
     <string name="open">Ouvrir le lien</string>
@@ -79,11 +79,11 @@
     <string name="date_only">Date uniquement</string>
     <string name="bottom_on">Bas : Activé</string>
     <string name="bottom_off">Bas : Désactivé</string>
-    <string name="please_set_olauncher_as_default_first">Veuillez d\'abord définir Olauncher comme lanceur par défaut.</string>
+    <string name="please_set_olauncher_as_default_first">Veuillez d\'abord définir Yksi comme lanceur par défaut.</string>
     <string name="affiliate">Affiliation</string>
     <string name="tip_start_typing_for_rename">Conseil : Commencez à écrire pour faire apparaitre l\'option RENOMMER.</string>
-    <string name="hidden_apps_message">Remarque : Appuyez sur \'Olauncher\' en haut de cette page Paramètres pour trouver vos applications cachées.\n\nPlus de détails sont disponibles sur notre page À propos.</string>
-    <string name="accessibility_disclosure">Veuillez activer le service d\'accessibilité d\'Olauncher dans les paramètres de votre appareil pour utiliser le geste Double appui pour verrouiller.\n\nVeuillez noter que ce service est utilisé uniquement pour cette fonctionnalité. Notre service d\'accessibilité ne collecte ni ne partage aucune donnée.</string>
+    <string name="hidden_apps_message">Remarque : Appuyez sur \'Yksi\' en haut de cette page Paramètres pour trouver vos applications cachées.\n\nPlus de détails sont disponibles sur notre page À propos.</string>
+    <string name="accessibility_disclosure">Veuillez activer le service d\'accessibilité de Yksi dans les paramètres de votre appareil pour utiliser le geste Double appui pour verrouiller.\n\nVeuillez noter que ce service est utilisé uniquement pour cette fonctionnalité. Notre service d\'accessibilité ne collecte ni ne partage aucune donnée.</string>
     <string name="accept">Accepter</string>
     <string name="permission">Autorisation</string>
     <string name="double_tap_lock">Appuyer deux fois pour verrouiller</string>
@@ -98,7 +98,7 @@
     <string name="enabled">Activé</string>
     <string name="disabled">Désactivé</string>
     <string name="please_turn_on_double_tap_to_unlock">Veuillez appuyer deux fois pour verrouiller.</string>
-    <string name="launcher_failed_to_lock_device">Olauncher n\'a pas réussi à verrouiller l\'appareil.\nVeuillez vérifier les paramètres de votre application.</string>
+    <string name="launcher_failed_to_lock_device">Yksi n\'a pas réussi à verrouiller l\'appareil.\nVeuillez vérifier les paramètres de votre application.</string>
     <string name="long_press_to_select_app">Appuyez longuement pour sélectionner une application.</string>
     <string name="unable_to_open_app">Impossible d\'ouvrir l\'application</string>
     <string name="copied">Copié</string>
@@ -112,7 +112,7 @@
     <string name="swipe_left_app_disabled">Balayage vers la gauche désactivé</string>
     <string name="swipe_right_app_disabled">Balayage vers la droite désactivé</string>
     <string name="your_wallpaper_will_update_shortly">Votre fond d\'écran sera bientôt mis à jour.</string>
-    <string name="olauncher_is_not_default_launcher">Olauncher n\'est pas le lanceur par défaut.\nLa mise à jour du fond d\'écran échouera.</string>
+    <string name="olauncher_is_not_default_launcher">Yksi n\'est pas le lanceur par défaut.\nLa mise à jour du fond d\'écran échouera.</string>
     <string name="long_press_to_enable">Appuyez longuement pour activer.</string>
     <string name="no_hidden_apps">Aucune application cachée</string>
     <string name="hidden_apps">Applications cachées</string>
@@ -153,7 +153,7 @@
     <string name="reorder_home_apps">Réorganiser les favoris</string>
     <string name="reorder_needs_two_apps">Affichez d\'abord au moins 2 applications sur l\'écran d\'accueil</string>
     <string name="notification_dots">Points de notification</string>
-    <string name="notification_dots_disclosure">Pour afficher un point à côté des applications qui ont une notification non lue, Olauncher+ a besoin de l\'accès aux notifications. Seul le nom de l\'application est utilisé, gardé en mémoire et jamais partagé. Le contenu de vos notifications n\'est jamais lu.\n\nSi l\'interrupteur est grisé : Paramètres › Applications › Olauncher+ › ⋮ › Autoriser les paramètres restreints.</string>
+    <string name="notification_dots_disclosure">Pour afficher un point à côté des applications qui ont une notification non lue, Yksi a besoin de l\'accès aux notifications. Seul le nom de l\'application est utilisé, gardé en mémoire et jamais partagé. Le contenu de vos notifications n\'est jamais lu.\n\nSi l\'interrupteur est grisé : Paramètres › Applications › Yksi › ⋮ › Autoriser les paramètres restreints.</string>
     <string name="reorder_quick_apps">Personnaliser les icônes</string>
     <string name="vertical_position">Position verticale</string>
     <string name="top">Haut</string>
@@ -173,4 +173,24 @@
     <string name="folder_undo">Défaire ce dossier</string>
     <string name="folder_undo_confirm">Toucher à nouveau pour confirmer (son contenu sera perdu)</string>
     <string name="folder_name_caption">Nom du dossier (toucher pour modifier)</string>
+    <string name="quick_icon_button">Pictogramme</string>
+    <string name="quick_icons_tip">Toucher un nom pour changer d\'appli ou de raccourci, le pictogramme pour le changer. Astuce : sur l\'accueil, un appui long sur une icône ouvre le même écran.</string>
+    <string name="pin_title">Raccourci ajouté</string>
+    <string name="pin_name_caption">Nom (toucher pour modifier)</string>
+    <string name="pin_as_favorite">En favori</string>
+    <string name="pin_as_quick_icon">En icône rapide</string>
+    <string name="pin_list_only">Liste des applis seulement</string>
+    <string name="pin_favorites_full">Tous les favoris sont occupés</string>
+    <string name="pin_icons_full">Toutes les icônes sont occupées</string>
+    <string name="pin_add_position_favorite">Ajouter en %1$s position (un favori de plus affiché)</string>
+    <string name="pin_add_position_icon">Ajouter en %1$s position (une icône de plus affichée)</string>
+    <string name="pin_ordinal_first">1re</string>
+    <string name="pin_ordinal">%1$dᵉ</string>
+    <string name="pin_replace">Remplacer…</string>
+    <string name="pin_replace_which">Remplacer lequel ?</string>
+    <string name="pin_folder_locked">%1$s (dossier)</string>
+    <string name="pin_cancel">Annuler</string>
+    <string name="pin_done_favorite">Ajouté en favori · appui long pour le modifier</string>
+    <string name="pin_done_quick_icon">Ajouté en icône rapide · appui long pour la modifier</string>
+    <string name="pin_done_list">Rangé dans la liste des applis · balayer vers le haut</string>
 </resources><!-- French -->

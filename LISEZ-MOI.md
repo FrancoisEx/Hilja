@@ -1,4 +1,88 @@
-# Olauncher+ — v02c_2026-10-31
+# Yksi (anciennement Olauncher+) — v03b_2026-12-12
+
+**v03b remplace la v03 et la v03a**, jamais installées : supprimez les archives
+`olauncher-plus-complet-v03_2026-12-12.zip` et
+`olauncher-plus-complet-v03a_2026-12-12.zip` si vous les avez téléchargées.
+
+## Nouvelle icône : un ensō
+
+Un cercle tracé d'un seul coup de pinceau, qui ne se referme pas tout à fait :
+simplicité et ouverture. Le pinceau se pose net, en biseau, puis s'effile jusqu'à
+l'ouverture, en haut à droite. Blanc cassé sur fond presque noir (#16181A).
+Dessin vectoriel (net à toutes les tailles), avec une version monochrome pour les
+icônes à thème d'Android 13+.
+
+Fichiers de l'icône : `res/drawable/ic_launcher_yksi_foreground.xml` et
+`ic_launcher_yksi_monochrome.xml` (nouveaux), `res/mipmap-anydpi-v26/ic_launcher*.xml`,
+`res/values/ic_launcher_background.xml`, et les `res/mipmap-*/ic_launcher*.webp`
+(mêmes noms, redessinés).
+
+## Nouveau nom : Yksi
+
+« Yksi » veut dire « un » en finnois : une seule chose à la fois, l'essentiel.
+Le nom apparaît sous l'icône de l'appli, dans le choix du lanceur par défaut, en
+titre des Réglages (« Yksi, un fork de Olauncher ») et sur la ligne de version
+(« Yksi v03b_2026-12-12 »).
+
+Ce qui ne change **pas**, volontairement : l'identifiant technique
+(`app.olauncher.plus`), pour que la mise à jour s'installe par-dessus sans rien
+perdre ; le dépôt GitHub et le nom des fichiers APK (`olauncher-plus-v…apk`).
+
+Version **majeure** : à lire en entier. Elle s'installe **par-dessus** la v02c
+(ou toute version précédente) sans rien perdre. Rien à supprimer à la main.
+Archive **complète** (`olauncher-plus-complet-v03b_…`).
+
+Principe retenu après revue ergonomique : **un appui long sur un élément le
+modifie, avec le même écran, que l'on parte de l'accueil ou des Réglages** ; et
+**un raccourci se traite comme une appli, partout**.
+
+## 1. Icônes rapides : un seul éditeur (appli + pictogramme)
+
+- **Appui long sur une icône de l'accueil** : la liste des applis (et des
+  raccourcis) s'ouvre pour choisir ce qu'elle lance ; en haut, **PICTOGRAMME**
+  (avec le pictogramme actuel) ouvre la grille, et **▲ ▼** la déplacent.
+- **Réglages › Personnaliser les icônes** : toucher le **nom** d'une ligne
+  (suivi de « › ») ouvre ce même écran ; toucher le pictogramme ouvre directement
+  la grille. Une astuce rappelle l'appui long. La fenêtre se rouvre au retour.
+
+## 2. Raccourcis « Ajouter à l'écran d'accueil » (Obsidian via HTTP Shortcuts, sites Firefox…)
+
+- Avant, le raccourci était accepté mais rangé seulement dans la liste des applis
+  (balayer vers le haut), sans rien sur l'accueil.
+- Désormais, Olauncher+ revient à l'accueil et demande :
+  **En favori › · En icône rapide › · Liste des applis seulement** (le nom est
+  modifiable en haut de la fenêtre).
+  - Une place visible est libre : le raccourci s'y met.
+  - Tout est occupé mais le maximum n'est pas atteint : « Ajouter en 6ᵉ position »
+    (le nombre affiché augmente, et c'est dit) ou « Remplacer… ».
+  - Maximum atteint (8 favoris, 5 icônes) : « Remplacer lequel ? ». Un dossier
+    n'est jamais proposé au remplacement (son contenu serait perdu).
+  - Un message confirme : « Ajouté en icône rapide · appui long pour la modifier ».
+- **Dans un dossier** : choisir « Liste des applis seulement », puis appui long
+  sur le dossier › « + Ajouter une appli ou un site ».
+- **Les icônes rapides acceptent les raccourcis.** Leur pictogramme automatique
+  se lit d'abord dans le nom du raccourci (« note », « saisie », « QuickAdd »… →
+  crayon/note) ; il reste modifiable par PICTOGRAMME.
+
+### Fichiers changés depuis la v02c
+
+```
+LISEZ-MOI.md
+app/build.gradle                         VERSION v03b, versionCode 125
+app/src/main/java/app/olauncher/MainViewModel.kt
+app/src/main/java/app/olauncher/data/Prefs.kt
+app/src/main/java/app/olauncher/helper/PinItemActivity.kt
+app/src/main/java/app/olauncher/helper/QuickIconPicker.kt   (nouveau)
+app/src/main/java/app/olauncher/helper/QuickIcons.kt
+app/src/main/java/app/olauncher/ui/AppDrawerFragment.kt
+app/src/main/java/app/olauncher/ui/HomeFragment.kt
+app/src/main/java/app/olauncher/ui/SettingsFragment.kt
+app/src/main/res/layout/fragment_app_drawer.xml      (+ layout-land/)
+app/src/main/res/values/strings.xml
+app/src/main/res/values-fr/strings.xml
+```
+
+---
 
 ## Correctifs v02a à v02c (s'installent par-dessus la v02, rien d'autre à faire)
 
@@ -231,7 +315,7 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 
 ## Contrôles passés avant envoi
 
-- VERSION `v02c_2026-10-31` (versionName de `app/build.gradle`) conforme à la forme
+- VERSION `v03b_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
   `vnn[lettre]_AAAA-MM-JJ` ; le nom de l'archive la reprend (script
   `scripts/verifier_version.sh`, rejoué aussi par GitHub sur le nom de l'APK).
 - Relecture complète du code ajouté.
@@ -242,7 +326,8 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 - v02 compilée par GitHub et essayée sur téléphone par François.
 - v02a compilée par GitHub ; essai : le clavier ne s'ouvrait toujours pas.
 - v02b compilée par GitHub et validée sur téléphone par François (clavier).
-- v02c : compilation faite par GitHub à l'envoi (l'environnement de rédaction
+- v02c compilée par GitHub et utilisée plusieurs semaines par François.
+- v03b (v03 + nom Yksi + icône ensō) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
   n'a pas accès aux serveurs Android) ; en cas d'échec, l'onglet Actions affiche
   l'erreur.
 

@@ -84,9 +84,17 @@ object QuickIcons {
      * Icone au trait, deja teintee de la couleur du texte de l'accueil.
      * [override] : cle du pack choisie a la main (vide = choix automatique).
      */
-    fun iconFor(context: Context, packageName: String, label: String, color: Int, override: String = ""): Drawable {
+    fun iconFor(
+        context: Context,
+        packageName: String,
+        label: String,
+        color: Int,
+        override: String = "",
+        isShortcut: Boolean = false,
+    ): Drawable {
         if (override.isNotEmpty()) packIcon(context, override, color)?.let { return it }
-        val res = cache.getOrPut(packageName) { detect(context, packageName, label) }
+        // Cle = appli + nom : deux raccourcis d'une meme appli peuvent avoir des pictogrammes differents
+        val res = cache.getOrPut("$packageName|$label|$isShortcut") { detect(context, packageName, label, isShortcut) }
         val drawable = if (res != 0) ContextCompat.getDrawable(context, res)?.mutate() else null
         if (drawable != null) {
             drawable.setTint(color)
@@ -98,9 +106,11 @@ object QuickIcons {
     /** A appeler quand une appli est installee ou desinstallee. */
     fun clearCache() = cache.clear()
 
-    private fun detect(context: Context, pkg: String, label: String): Int {
+    private fun detect(context: Context, pkg: String, label: String, isShortcut: Boolean = false): Int {
         if (pkg.isEmpty()) return 0
         return try {
+            // Un raccourci dit ce qu'il fait par son nom (« Nouvelle note ») : on le lit d'abord
+            (if (isShortcut) byKeyword(pkg, label) else null) ?:
             byRole(context, pkg) ?: byCategory(context, pkg) ?: byKeyword(pkg, label) ?: 0
         } catch (e: Exception) {
             e.printStackTrace()
@@ -194,7 +204,7 @@ object QuickIcons {
         listOf("clock", "horloge", "alarm", "réveil", "deskclock") to R.drawable.ic_quick_clock,
         listOf("calculat", "calculette") to R.drawable.ic_quick_calculator,
         listOf("password", "bitwarden", "keepass", "1password", "authenticator", "authy", "aegis", "otp") to R.drawable.ic_quick_passwords,
-        listOf("notes", "note", "keep", "joplin", "obsidian", "memo", "bloc-notes") to R.drawable.ic_quick_notes,
+        listOf("notes", "note", "keep", "joplin", "obsidian", "memo", "bloc-notes", "quickadd", "saisie", "capture", "http_shortcuts") to R.drawable.ic_quick_notes,
         listOf("files", "fichiers", "filemanager", "documentsui", "explorer") to R.drawable.ic_quick_files,
         listOf("youtube", "newpipe", "video", "vidéo", "vlc", "netflix", "player", "tv") to R.drawable.ic_quick_video,
         listOf("news", "actu", "journal", "lemonde", "liberation", "lefigaro", "ouest-france", "presse") to R.drawable.ic_quick_news,

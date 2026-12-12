@@ -696,16 +696,20 @@ class Prefs(context: Context) {
     fun getQuickAppUser(slot: Int): String = prefs.getString("QUICK_APP_USER_$slot", "").toString()
     fun getQuickAppLabel(slot: Int): String = prefs.getString("QUICK_APP_LABEL_$slot", "").toString()
 
+    /** v03 : une icone rapide peut aussi lancer un raccourci epingle (vide = une appli). */
+    fun getQuickAppShortcut(slot: Int): String = prefs.getString("QUICK_APP_SHORTCUT_$slot", "").toString()
+
     /** Pictogramme choisi a la main pour cet emplacement ; vide = choix automatique. */
     fun getQuickAppIcon(slot: Int): String = prefs.getString("QUICK_APP_ICON_$slot", "").toString()
     fun setQuickAppIcon(slot: Int, key: String) = prefs.edit { putString("QUICK_APP_ICON_$slot", key) }
 
-    fun setQuickApp(slot: Int, label: String, packageName: String, className: String?, user: String) {
+    fun setQuickApp(slot: Int, label: String, packageName: String, className: String?, user: String, shortcutId: String = "") {
         prefs.edit {
             putString("QUICK_APP_LABEL_$slot", label)
             putString("QUICK_APP_PACKAGE_$slot", packageName)
             putString("QUICK_APP_CLASS_$slot", className ?: "")
             putString("QUICK_APP_USER_$slot", user)
+            putString("QUICK_APP_SHORTCUT_$slot", shortcutId)
             putString("QUICK_APP_ICON_$slot", "") // nouvelle appli : pictogramme automatique
         }
     }
@@ -715,7 +719,7 @@ class Prefs(context: Context) {
     /** Echange deux icones rapides (nom, appli, activite, profil, pictogramme). */
     fun swapQuickApps(a: Int, b: Int) {
         if (a !in 1..5 || b !in 1..5 || a == b) return
-        val keys = listOf("QUICK_APP_LABEL_", "QUICK_APP_PACKAGE_", "QUICK_APP_CLASS_", "QUICK_APP_USER_", "QUICK_APP_ICON_")
+        val keys = listOf("QUICK_APP_LABEL_", "QUICK_APP_PACKAGE_", "QUICK_APP_CLASS_", "QUICK_APP_USER_", "QUICK_APP_ICON_", "QUICK_APP_SHORTCUT_")
         prefs.edit {
             for (k in keys) {
                 val va = prefs.getString(k + a, "")
@@ -824,6 +828,14 @@ class Prefs(context: Context) {
         }
         prefs.edit { putString("FOLDER_ITEMS_$folderId", array.toString()) }
     }
+
+    /**
+     * v03 : raccourci qu'une appli vient de faire « ajouter a l'ecran d'accueil », en
+     * attente du choix de son emplacement (package, id, profil et nom, sur 4 lignes).
+     */
+    var pendingPin: String
+        get() = prefs.getString("PENDING_PIN", "").toString()
+        set(value) = prefs.edit { putString("PENDING_PIN", value) }
 
     /** Emplacement dont la fenetre « dossier » doit se rouvrir au retour sur l'accueil (0 = aucun). */
     var pendingFolderEdit: Int
