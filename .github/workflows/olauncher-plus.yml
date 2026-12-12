@@ -1,7 +1,7 @@
-# Olauncher+ : construit l'APK a chaque envoi sur la branche main ou olauncher-plus
+# Yksi : construit l'APK a chaque envoi sur la branche main ou olauncher-plus
 # (ou a la demande, onglet Actions > "Run workflow") et le publie dans une
 # Release GitHub telechargeable directement depuis le telephone.
-name: Olauncher+ APK
+name: Yksi APK
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
 
       - name: Nommer l'APK avec sa version
         run: |
-          APK="olauncher-plus-${{ steps.version.outputs.version }}.apk"
+          APK="yksi-${{ steps.version.outputs.version }}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           ./scripts/verifier_version.sh "$APK"
           echo "APK=$APK" >> "$GITHUB_ENV"
@@ -54,6 +54,6 @@ jobs:
             gh release upload "$TAG" "$APK" --clobber
           else
             gh release create "$TAG" "$APK" --target "$GITHUB_SHA" \
-              --title "Olauncher+ $TAG" \
-              --notes "APK Olauncher+ $TAG. Ouvrir ce lien depuis le telephone et installer le fichier .apk."
+              --title "Yksi $TAG" \
+              --notes "APK Yksi $TAG. Ouvrir ce lien depuis le telephone et installer le fichier .apk."
           fi

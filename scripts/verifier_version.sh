@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Olauncher+ : verifie que la VERSION (versionName dans app/build.gradle) a la
+# Yksi : verifie que la VERSION (versionName dans app/build.gradle) a la
 # forme vnn[lettre]_AAAA-MM-JJ et, si un fichier est passe en argument, que son
 # nom reprend exactement cette version.
 set -euo pipefail

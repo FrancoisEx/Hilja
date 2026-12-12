@@ -1,4 +1,28 @@
-# Yksi (anciennement Olauncher+) — v03c_2026-12-12
+# Yksi — v03d_2026-12-12
+
+*Yksi s'appelait Olauncher+ jusqu'à la v03b.*
+
+## v03d (s'installe par-dessus la v03b ou la v03c, rien d'autre à faire)
+
+Le nom Yksi remplace Olauncher+ partout où c'est possible :
+- le fichier téléchargé s'appelle désormais **`yksi-v…apk`** (avant :
+  `olauncher-plus-v…apk`) ;
+- la page de chaque version sur GitHub s'intitule « Yksi v… », et la compilation
+  « Yksi APK » ;
+- les archives livrées s'appellent `yksi-complet-…zip` / `yksi-diff-…zip`.
+
+Volontairement inchangés : l'identifiant technique `app.olauncher.plus` (le
+changer ferait d'Yksi une nouvelle appli : favoris, dossiers et réglages perdus),
+le nom du fichier `.github/workflows/olauncher-plus.yml` (le renommer laisserait
+l'ancien fichier sur le Mac, et l'APK serait construit deux fois), et le dépôt
+GitHub `OLauncher-plus`, que vous pouvez renommer vous-même (Settings › Repository
+name : GitHub redirige les anciens liens).
+
+Fichiers changés depuis la v03c : `LISEZ-MOI.md`, `app/build.gradle`,
+`.github/workflows/olauncher-plus.yml`, `scripts/verifier_version.sh`.
+
+---
+
 
 ## v03c (s'installe par-dessus la v03b, rien d'autre à faire)
 
@@ -41,7 +65,7 @@ titre des Réglages (« Yksi, un fork de Olauncher ») et sur la ligne de versio
 
 Ce qui ne change **pas**, volontairement : l'identifiant technique
 (`app.olauncher.plus`), pour que la mise à jour s'installe par-dessus sans rien
-perdre ; le dépôt GitHub et le nom des fichiers APK (`olauncher-plus-v…apk`).
+perdre ; le dépôt GitHub et, jusqu'à la v03c, le nom des fichiers APK (renommés `yksi-v…apk` en v03d).
 
 Version **majeure** : à lire en entier. Elle s'installe **par-dessus** la v02c
 (ou toute version précédente) sans rien perdre. Rien à supprimer à la main.
@@ -281,7 +305,7 @@ L'APK se construit automatiquement sur GitHub (gratuit) grâce au fichier
 2. Y envoyer le contenu de cette archive (dossier caché `.github` compris), sur
    la branche principale `main`.
 3. Onglet **Actions** : la construction démarre seule (environ 5 minutes).
-4. Section **Releases** du dépôt : télécharger le fichier `olauncher-plus-v…apk` le plus récent
+4. Section **Releases** du dépôt : télécharger le fichier `yksi-v…apk` le plus récent
    depuis le téléphone, l'ouvrir, autoriser l'installation, puis choisir
    Olauncher+ comme lanceur par défaut.
 
@@ -330,7 +354,7 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 
 ## Contrôles passés avant envoi
 
-- VERSION `v03c_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
+- VERSION `v03d_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
   `vnn[lettre]_AAAA-MM-JJ` ; le nom de l'archive la reprend (script
   `scripts/verifier_version.sh`, rejoué aussi par GitHub sur le nom de l'APK).
 - Relecture complète du code ajouté.
@@ -343,7 +367,8 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 - v02b compilée par GitHub et validée sur téléphone par François (clavier).
 - v02c compilée par GitHub et utilisée plusieurs semaines par François.
 - v03b compilée par GitHub et installée par François (« ça semble bien fonctionner »).
-- v03c (crayon) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
+- v03c (crayon) compilée par GitHub.
+- v03d (nom Yksi partout) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
   n'a pas accès aux serveurs Android) ; en cas d'échec, l'onglet Actions affiche
   l'erreur.
 
