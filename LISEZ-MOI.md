@@ -1,4 +1,19 @@
-# Yksi (anciennement Olauncher+) — v03b_2026-12-12
+# Yksi (anciennement Olauncher+) — v03c_2026-12-12
+
+## v03c (s'installe par-dessus la v03b, rien d'autre à faire)
+
+- Nouveau pictogramme **crayon** (✏️, Material Symbols « stylus ») dans la grille
+  PICTOGRAMME, juste après « notes » : le pack passe à 32 pictogrammes.
+- Choix automatique : un raccourci dont le nom contient « QuickAdd », « saisie » ou
+  « capture » (ou venant de HTTP Shortcuts) reçoit le crayon ; « note » garde le
+  pictogramme notes. Un pictogramme choisi à la main n'est pas modifié.
+
+Fichiers changés depuis la v03b : `LISEZ-MOI.md`, `app/build.gradle`,
+`app/src/main/java/app/olauncher/helper/QuickIcons.kt`,
+`app/src/main/res/drawable/ic_quick_pencil.xml` (nouveau).
+
+---
+
 
 **v03b remplace la v03 et la v03a**, jamais installées : supprimez les archives
 `olauncher-plus-complet-v03_2026-12-12.zip` et
@@ -315,7 +330,7 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 
 ## Contrôles passés avant envoi
 
-- VERSION `v03b_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
+- VERSION `v03c_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
   `vnn[lettre]_AAAA-MM-JJ` ; le nom de l'archive la reprend (script
   `scripts/verifier_version.sh`, rejoué aussi par GitHub sur le nom de l'APK).
 - Relecture complète du code ajouté.
@@ -327,7 +342,8 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 - v02a compilée par GitHub ; essai : le clavier ne s'ouvrait toujours pas.
 - v02b compilée par GitHub et validée sur téléphone par François (clavier).
 - v02c compilée par GitHub et utilisée plusieurs semaines par François.
-- v03b (v03 + nom Yksi + icône ensō) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
+- v03b compilée par GitHub et installée par François (« ça semble bien fonctionner »).
+- v03c (crayon) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
   n'a pas accès aux serveurs Android) ; en cas d'échec, l'onglet Actions affiche
   l'erreur.
 

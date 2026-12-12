@@ -60,6 +60,7 @@ object QuickIcons {
         "calendar" to R.drawable.ic_quick_calendar,
         "clock" to R.drawable.ic_quick_clock,
         "notes" to R.drawable.ic_quick_notes,
+        "pencil" to R.drawable.ic_quick_pencil,
         "calculator" to R.drawable.ic_quick_calculator,
         "files" to R.drawable.ic_quick_files,
         "cloud" to R.drawable.ic_quick_cloud,
@@ -204,7 +205,9 @@ object QuickIcons {
         listOf("clock", "horloge", "alarm", "réveil", "deskclock") to R.drawable.ic_quick_clock,
         listOf("calculat", "calculette") to R.drawable.ic_quick_calculator,
         listOf("password", "bitwarden", "keepass", "1password", "authenticator", "authy", "aegis", "otp") to R.drawable.ic_quick_passwords,
-        listOf("notes", "note", "keep", "joplin", "obsidian", "memo", "bloc-notes", "quickadd", "saisie", "capture", "http_shortcuts") to R.drawable.ic_quick_notes,
+        // Saisie a la volee (QuickAdd d'Obsidian, raccourcis « saisie »...) : le crayon
+        listOf("quickadd", "quick add", "saisie", "capture", "http_shortcuts") to R.drawable.ic_quick_pencil,
+        listOf("notes", "note", "keep", "joplin", "obsidian", "memo", "bloc-notes") to R.drawable.ic_quick_notes,
         listOf("files", "fichiers", "filemanager", "documentsui", "explorer") to R.drawable.ic_quick_files,
         listOf("youtube", "newpipe", "video", "vidéo", "vlc", "netflix", "player", "tv") to R.drawable.ic_quick_video,
         listOf("news", "actu", "journal", "lemonde", "liberation", "lefigaro", "ouest-france", "presse") to R.drawable.ic_quick_news,
