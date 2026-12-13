@@ -1,6 +1,64 @@
-# Yksi — v03d_2026-12-12
+# Hilja — v04b_2026-12-13
 
-*Yksi s'appelait Olauncher+ jusqu'à la v03b.*
+**v04b remplace la v04 et la v04a**, jamais envoyées sur GitHub : supprimez les
+archives `hilja-complet-v04_…` et `hilja-complet-v04a_…`. Seule différence avec
+elles : l'ensō est tourné vers la gauche, départ à 9 h, pour que le trait parte à
+la verticale, monte, puis redescende.
+
+*Hilja s'est appelée Olauncher+ jusqu'à la v03, puis Yksi de la v03a à la v03d.*
+
+Version **majeure** (nouveau nom, nouvelle icône) : à lire en entier. Elle
+s'installe **par-dessus** la version actuelle, sans rien perdre (favoris,
+dossiers, icônes, réglages). Rien à supprimer à la main. Archive **complète**
+(`hilja-complet-v04b_…`).
+
+## Le nom : Hilja
+
+*Hilja* est un mot finnois : « calme, tranquille ; lent, détendu ». C'est aussi un
+prénom finnois et estonien ; en estonien, *hilja* veut dire « tard ». Choisi après
+une revue sémiotique multilingue (aucun sens fâcheux ni aucune collision trouvés ;
+non vérifié formellement : grec, arabe, hindi, japonais, chinois, swahili). Écartés :
+*Yksi* (sonorité jugée acide), *Selea* (homonyme d'un fabricant de caméras de
+surveillance), *Enso* (deux applis anti-distraction portent déjà ce nom), *Ensa*
+(se lit comme un sigle d'école).
+
+Le nom apparaît sous l'icône, dans le choix du lanceur, en titre des Réglages
+(« Hilja, un fork de Olauncher »), sur la ligne de version et dans les messages ;
+le fichier téléchargé s'appelle **`hilja-v…apk`** et chaque version GitHub
+« Hilja v… ».
+
+## L'icône : un ensō à départ rond
+
+Un cercle d'un seul coup de pinceau, blanc cassé sur fond presque noir (#16181A) :
+départ en demi-cercle parfait à 9 h (le trait part à la verticale, passe par le haut et redescend), tracé dans le sens des aiguilles d'une
+montre, léger renflement en bas à gauche, effilement qui garde assez de matière pour
+rester lisible en petit, ouverture à gauche, vers 8-9 h (pour ne pas évoquer une flèche
+« actualiser » ni un bouton marche/arrêt). Vectorielle, avec version monochrome pour
+les icônes à thème d'Android 13+.
+
+## Inchangés volontairement
+
+L'identifiant technique `app.olauncher.plus` (le changer ferait une nouvelle appli :
+tout serait perdu), le dépôt GitHub `OLauncher-plus` (renommable par vous dans
+Settings › Repository name), et les noms des fichiers internes
+`ic_launcher_yksi_*.xml` et `olauncher-plus.yml` (les renommer laisserait les anciens
+fichiers sur le Mac).
+
+### Fichiers changés depuis la v03d
+
+```
+LISEZ-MOI.md
+app/build.gradle                         VERSION v04b, versionCode 130
+.github/workflows/olauncher-plus.yml     APK « hilja-v…apk », titre « Hilja v… »
+scripts/verifier_version.sh              (commentaire)
+app/src/main/res/drawable/ic_launcher_yksi_foreground.xml   (nouvel ensō)
+app/src/main/res/drawable/ic_launcher_yksi_monochrome.xml   (nouvel ensō)
+app/src/main/res/mipmap-*/ic_launcher*.webp                 (redessinés)
+app/src/main/res/values/strings.xml      (nom)
+app/src/main/res/values-fr/strings.xml   (nom)
+```
+
+---
 
 ## v03d (s'installe par-dessus la v03b ou la v03c, rien d'autre à faire)
 
@@ -305,7 +363,7 @@ L'APK se construit automatiquement sur GitHub (gratuit) grâce au fichier
 2. Y envoyer le contenu de cette archive (dossier caché `.github` compris), sur
    la branche principale `main`.
 3. Onglet **Actions** : la construction démarre seule (environ 5 minutes).
-4. Section **Releases** du dépôt : télécharger le fichier `yksi-v…apk` le plus récent
+4. Section **Releases** du dépôt : télécharger le fichier `hilja-v…apk` le plus récent
    depuis le téléphone, l'ouvrir, autoriser l'installation, puis choisir
    Olauncher+ comme lanceur par défaut.
 
@@ -354,7 +412,7 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 
 ## Contrôles passés avant envoi
 
-- VERSION `v03d_2026-12-12` (versionName de `app/build.gradle`) conforme à la forme
+- VERSION `v04b_2026-12-13` (versionName de `app/build.gradle`) conforme à la forme
   `vnn[lettre]_AAAA-MM-JJ` ; le nom de l'archive la reprend (script
   `scripts/verifier_version.sh`, rejoué aussi par GitHub sur le nom de l'APK).
 - Relecture complète du code ajouté.
@@ -368,7 +426,8 @@ Aucun fichier à supprimer à la main. Aucune resynchronisation.
 - v02c compilée par GitHub et utilisée plusieurs semaines par François.
 - v03b compilée par GitHub et installée par François (« ça semble bien fonctionner »).
 - v03c (crayon) compilée par GitHub.
-- v03d (nom Yksi partout) : relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
+- v03d compilée par GitHub et installée par François.
+- v04b (Hilja, ensō à départ rond à 9 h, vertical) : nom et logo revus par un expert en sémiotique ; relue avec une revue ergonomique ; compilation faite par GitHub à l'envoi (l'environnement de rédaction
   n'a pas accès aux serveurs Android) ; en cas d'échec, l'onglet Actions affiche
   l'erreur.
 
